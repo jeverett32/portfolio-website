@@ -1153,7 +1153,7 @@
                     <p class="cap-kicker">Predictive Modeling</p>
                     <h3>Machine Learning</h3>
                     <p class="cap-desc">Models taken from feature engineering through evaluation and deployment.</p>
-                    <p class="cap-proof"><span>Price elasticity model across 500+ Sunoco gas stations</span><span>99.6% accuracy on industrial motor fault detection</span></p>
+                    <p class="cap-proof"><span>Price elasticity model across 500+ Sunoco gas stations</span><span>NASA IMS bearing failure-warning pipeline (temporal holdout eval)</span></p>
                     <ul class="cap-tools" aria-label="Machine Learning tools"><li>scikit-learn</li><li>XGBoost</li><li>Optuna</li><li>Random Forest</li><li>vetiver</li><li>CRISP-DM</li><li>pandas</li><li>R</li></ul>
                 </div>
             </article>
@@ -1412,7 +1412,7 @@ const EXPERIENCES = [
         summary: 'Led a predictive maintenance sensor startup, building the full hardware-to-ML pipeline for industrial motors.',
         bullets: [
             'Led development of a predictive maintenance sensor for industrial motors as a competition and early-stage startup project.',
-            'Engineered the full hardware-to-software pipeline: processed NASA bearing datasets (7M+ points) with Polars, extracted RMS/Kurtosis/Crest Factor features, and trained a Random Forest Classifier achieving 99.6% accuracy.',
+            'Engineered the hardware-to-software pipeline: NASA IMS data (7M+ points), vibration + spectral features, leave-one-run-out evaluation, and per-fold CNN scoring (~93% fault recall on held-out 3rd_test run; public repo).',
             'Designed custom sensor hardware in Fusion 360 and 3D printed prototypes.'
         ],
         tags: ['Python', 'Polars', 'Random Forest', 'Fusion 360', 'Embedded Systems']
@@ -1559,18 +1559,21 @@ const PROJECTS = [
         subtitle: 'Predictive Maintenance · Machine Learning',
         image: 'images/SIOY_5_showcase.webp',
         alt: 'Outlier Node sensor at BYU Student Innovator of the Year showcase',
-        tags: ['Python', 'Polars', 'scikit-learn', 'Random Forest', 'Fusion 360', 'Embedded Systems'],
+        tags: ['Python', 'PyTorch', 'scikit-learn', 'NASA IMS', 'Fusion 360', 'Embedded Systems'],
         metrics: [
             { value: '7M+', label: 'Data Points' },
-            { value: '99.6%', label: 'Overall Accuracy' },
-            { value: '79%', label: 'Anomaly Recall' }
+            { value: '~93%', label: 'Fault Recall (3rd run LOO)' },
+            { value: 'LOO', label: 'Temporal Holdout' }
         ],
         cardMetrics: [
             { value: '7M+', label: 'Data Points' },
-            { value: '99.6%', label: 'Accuracy' }
+            { value: '~93%', label: 'LOO Recall' }
         ],
-        description: 'Built a predictive maintenance sensor for industrial motors, entered in BYU\'s Student Innovator of the Year Competition. Engineered a hardware-to-software pipeline for real-time anomaly detection using NASA bearing datasets (7M+ data points). Used Polars for feature engineering — extracting RMS, Kurtosis, and Crest Factor from raw vibration signals — then trained a Random Forest Classifier achieving 99.6% overall accuracy with 79% recall on fault detection. Custom sensor hardware designed in Fusion 360 and 3D printed for physical prototyping.',
-        links: [{ label: 'Case Study', href: 'outlier-node.html', external: false, primary: true }]
+        description: 'Built a predictive maintenance sensor for industrial motors for BYU Student Innovator of the Year. Pipeline: NASA IMS bearing data, spectral + series features, HistGradientBoosting and per-fold 1D CNN on log-FFT bands, with leave-one-run-out and chronological holdout (no shuffled splits). ~93% fault-window recall on the held-out 3rd IMS run in the public training repo. Custom sensor hardware in Fusion 360 and 3D-printed prototypes.',
+        links: [
+            { label: 'Case Study', href: 'outlier-node.html', external: false, primary: true },
+            { label: 'GitHub', href: 'https://github.com/jeverett32/outliernodemodeltraining', external: true, primary: false }
+        ]
     },
     {
         id: 'proxmox-homelab',

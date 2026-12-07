@@ -27,7 +27,7 @@
                 <h1>Outlier Node</h1>
                 <p class="lede">A predictive maintenance sensor for industrial motors, built for BYU's Student Innovator of the Year competition. I led the machine-learning pipeline and helped connect vibration-data modeling to a physical prototype.</p>
                 <div class="tag-list">
-                    <span>Python</span><span>Polars</span><span>scikit-learn</span><span>Random Forest</span><span>Fusion 360</span><span>Embedded Systems</span>
+                    <span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>Temporal CV</span><span>Fusion 360</span><span>Embedded Systems</span>
                 </div>
             </div>
             <div class="hero-visual">
@@ -37,8 +37,8 @@
 
         <div class="container metrics">
             <div class="metric"><strong>7M+</strong><span>Vibration data points</span></div>
-            <div class="metric"><strong>99.6%</strong><span>Overall accuracy</span></div>
-            <div class="metric"><strong>79%</strong><span>Anomaly recall</span></div>
+            <div class="metric"><strong>93%</strong><span>Fault recall (held-out IMS run)</span></div>
+            <div class="metric"><strong>LOO</strong><span>Leave-one-run-out evaluation</span></div>
             <div class="metric"><strong>2</strong><span>CAD tools learned</span></div>
         </div>
 
@@ -85,11 +85,11 @@
                             <p>Used Polars to process millions of vibration records efficiently during feature engineering and model preparation.</p>
                         </div>
                         <div class="callout">
-                            <h3>Model Selection</h3>
-                            <p>Trained a Random Forest Classifier that performed well on overall classification while surfacing anomaly-recall tradeoffs.</p>
+                            <h3>Models</h3>
+                            <p>HistGradientBoosting on engineered spectra plus a lightweight 1D CNN on log-FFT bands, retrained per fold so embeddings never leak across IMS test runs.</p>
                         </div>
                     </div>
-                    <p>The final model reached 99.6% overall accuracy and 79% anomaly recall on the dataset we used. I treated the recall number as the more important operational metric because missed failures are more expensive than false positives in predictive maintenance.</p>
+                    <p>Early notebook experiments reported very high accuracy on random holdouts; the <a class="text-link" href="https://github.com/jeverett32/outliernodemodeltraining" target="_blank" rel="noopener noreferrer">public training repo</a> now uses <strong>chronological tails</strong>, <strong>bearing-specific degradation labels</strong> (last 30% of each failing bearing), and <strong>leave-one-IMS-run-out</strong> evaluation. On the hardest generalization case—training on two NASA runs and scoring the temporal holdout of <code>3rd_test</code>—the per-fold CNN reaches <strong>~93% fault-window recall</strong> at 100% precision within the evaluated window (reproducible via <code>python -m outlier_node.train --loo-cnn</code>). Tabular-only models stay near ~8% on that same holdout, which is why I lead with honest temporal metrics instead of shuffled-split notebook scores.</p>
                 </div>
             </div>
         </section>
